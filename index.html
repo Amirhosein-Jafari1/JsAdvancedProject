@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./assets/css/style.css">
+    <meta name="theme-color" content="#183c36">
+    <title>ثبت‌نام مسابقه | رویداد</title>
+</head>
+<body dir="rtl">
+    <main class="page-shell">
+        <header class="topbar">
+            <a class="wordmark" href="#" aria-label="صفحه اصلی رویداد">
+                <span class="wordmark-mark" aria-hidden="true">ر</span>
+                <span>رویداد</span>
+            </a>
+            <span class="event-label"><span class="live-dot" aria-hidden="true"></span> ثبت‌نام مسابقه باز است</span>
+        </header>
+
+        <section class="intro" aria-labelledby="page-title">
+            <p class="eyebrow">رقابت از اینجا شروع می‌شود</p>
+            <h1 id="page-title">جای خودت را<br><span>ثبت کن.</span></h1>
+            <p class="intro-copy">اطلاعاتت را وارد کن و به جمع شرکت‌کنندگان مسابقه بپیوند.</p>
+        </section>
+
+        <section class="workspace" aria-label="ثبت‌نام و فهرست شرکت‌کنندگان">
+            <section class="panel registration-panel" aria-labelledby="form-title">
+                <div class="panel-heading">
+                    <div>
+                        <p class="section-kicker">فرم شماره ۰۱</p>
+                        <h2 id="form-title">ثبت‌نام شرکت‌کننده</h2>
+                    </div>
+                    <span class="heading-mark" aria-hidden="true">+</span>
+                </div>
+                <form id="registration-form" novalidate>
+                    <label class="field">
+                        <span>نام و نام خانوادگی</span>
+                        <input id="full-name" name="fullName" type="text" placeholder="مثلاً نازنین احمدی" autocomplete="name" required minlength="2">
+                    </label>
+                    <label class="field">
+                        <span>ایمیل</span>
+                        <input id="email" name="email" type="email" placeholder="name@example.com" autocomplete="email" dir="ltr" required>
+                    </label>
+                    <div class="field-row">
+                        <label class="field">
+                            <span>سن</span>
+                            <input id="age" name="age" type="number" placeholder="۱۸" min="18" max="120" inputmode="numeric" required>
+                        </label>
+                        <label class="field">
+                            <span>رشته مسابقه</span>
+                            <select id="competition" name="competition" required>
+                                <option value="" disabled selected>انتخاب رشته</option>
+                                <option value="برنامه‌نویسی">برنامه‌نویسی</option>
+                                <option value="طراحی">طراحی</option>
+                                <option value="رباتیک">رباتیک</option>
+                                <option value="تولید محتوا">تولید محتوا</option>
+                            </select>
+                        </label>
+                    </div>
+                    <p class="age-note">برای ثبت‌نام، حداقل سن ۱۸ سال است.</p>
+                    <button class="button button-primary submit-button" type="submit">
+                        <span>ثبت‌نام در مسابقه</span>
+                        <span class="button-arrow" aria-hidden="true">←</span>
+                    </button>
+                    <p id="form-message" class="form-message" role="status" aria-live="polite"></p>
+                </form>
+            </section>
+
+            <section class="participants-section" aria-labelledby="participants-title">
+                <div class="list-heading">
+                    <div>
+                        <p class="section-kicker">فهرست زنده</p>
+                        <h2 id="participants-title">شرکت‌کنندگان <span id="participant-count" class="count-badge">۰</span></h2>
+                    </div>
+                    <button id="export-all" class="button button-outline" type="button" title="دریافت فایل JSON همه شرکت‌کنندگان">
+                        <span class="download-icon" aria-hidden="true">↓</span>
+                        <span>خروجی JSON</span>
+                    </button>
+                </div>
+                <label class="search-box">
+                    <span class="search-icon" aria-hidden="true">⌕</span>
+                    <input id="search" type="search" placeholder="جست‌وجوی نام، ایمیل یا رشته..." autocomplete="off">
+                    <kbd>/</kbd>
+                </label>
+                <div id="participants-list" class="participants-list" aria-live="polite"></div>
+                <p id="list-message" class="list-message" role="status"></p>
+            </section>
+        </section>
+
+        <footer class="page-footer">
+            <span>رویداد <span id="current-year"></span></span>
+            <span>اطلاعات ثبت‌نام روی همین دستگاه ذخیره می‌شود.</span>
+        </footer>
+    </main>
+    <script src="./assets/js/main.js"></script>
+</body>
+</html>
