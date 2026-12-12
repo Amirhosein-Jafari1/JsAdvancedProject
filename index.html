@@ -7,7 +7,23 @@
     <title>Advanced Js</title>
 </head>
 <body dir="rtl">
+    <h1>مینی ToDo</h1>
+    <button onclick="modal.showModal()" id="addTaskBtn">➕ &nbsp; اضافه کردن تسک</button>
+    <ul id="taskList"></ul>
 
-    <script src="./assets/js/script.js"></script>
+    <!-- Modal -->
+    <dialog id="taskModal">
+        <form method="dialog">
+            <h2 id="modalTitle">تسک جدید</h2>
+            <input type="text" id="taskTitle" placeholder="عنوان">
+            <textarea id="taskText" placeholder="توضیحات"></textarea>
+        </form>
+        <menu>
+            <button id="saveBtn">ذخیره</button>
+            <button onclick="modal.close()">انصراف</button>
+        </menu>
+    </dialog>
+
+  <script src="./assets/js/script.js"></script>
 </body>
 </html>
